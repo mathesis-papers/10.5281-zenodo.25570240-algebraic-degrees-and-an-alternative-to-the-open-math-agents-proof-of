@@ -5,13 +5,15 @@
 For Mathar's two D-finiteness conjectures in OEIS A386844, revision 16 (2 November 2026), Formula, lines 12–13 of the export, we give a generating-function proof alternative to Open Math Agents' lag-three proof (28 November 2026) and Mathar's lag-two sketch (10 December 2026). The recurrences are equivalent given the first three values. For the family obtained by replacing 3n by mn, we prove that the ordinary generating function has degree exactly m over Q(x) for every integer m ≥ 2 and derive the asymptotic, including Kotesovec's case.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25570241](https://doi.org/10.5281/zenodo.25570241)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25570240](https://doi.org/10.5281/zenodo.25570240)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [mathar-a386844-twin-recurrences-dfinite](https://mathesis-omega-research.apps.chrono-ai.fun/papers/mathar-a386844-twin-recurrences-dfinite?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/mathar-a386844-twin-recurrences-dfinite?version=2
+Haobo Ma, Wenlin Zhang (2026). Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence. Mathesis, version 2. https://doi.org/10.5281/zenodo.25570241
 
 ## Statement progress
 
