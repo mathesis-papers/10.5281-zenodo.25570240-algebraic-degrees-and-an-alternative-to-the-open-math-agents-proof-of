@@ -1,0 +1,23 @@
+{
+  "id": "mathar-a386844-twin-recurrences-dfinite",
+  "revision": 2,
+  "problem_ids": [
+    "mathar-a386844-twin-recurrences-dfinite"
+  ],
+  "topic": "Mathar's two recurrence and D-finiteness conjectures for OEIS A386844",
+  "title": "Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "For Mathar's two D-finiteness conjectures in OEIS A386844, revision 16 (2 November 2026), Formula, lines 12–13 of the export, we give a generating-function proof alternative to Open Math Agents' lag-three proof (28 November 2026) and Mathar's lag-two sketch (10 December 2026). The recurrences are equivalent given the first three values. For the family obtained by replacing 3n by mn, we prove that the ordinary generating function has degree exactly m over Q(x) for every integer m ≥ 2 and derive the asymptotic, including Kotesovec's case.",
+  "summary": "MatharA386844.result proves both recurrences and D-finiteness. Written proofs give their equivalence with the stated initial values, the exact algebraic degree of the family, the connection with Srivastava's Jacobi formula, the hypergeometric identity and the asymptotic. The cited Open Math Agents declarations cover the lag-three identity, four neighboring recurrences and the A116881 recurrence for the given generating function. Direct summation checks extend through n = 100.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/742ce086eb9c8e6e36cde0fcdf712f63260c045c/D5/S3/ArithSums/MatharA386844.lean#L454"
+}

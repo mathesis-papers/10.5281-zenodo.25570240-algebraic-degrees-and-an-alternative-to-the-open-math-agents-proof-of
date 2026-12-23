@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-23"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/mathar-a386844-twin-recurrences-dfinite?version=2"
+license: "CC-BY-4.0"

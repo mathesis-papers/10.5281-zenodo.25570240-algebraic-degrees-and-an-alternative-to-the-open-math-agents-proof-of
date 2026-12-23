@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence},
+  pdfauthor={Haobo Ma; Wenlin Zhang},
+  pdfsubject={Binomial sums and formal power series; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\
+\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For Mathar's two D-finiteness conjectures in OEIS A386844, revision~16
+(2 November 2026), \textsc{Formula}, lines 12--13 of the export \cite{oeis},
+we give a generating-function proof alternative to Open Math Agents'
+lag-three proof (28 November 2026) \cite{oma3} and Mathar's lag-two
+sketch (10 December 2026) \cite{oeis18}.
+The recurrences are equivalent given the first three values.
+For the family obtained by replacing $3n$ by $mn$, we prove that the
+ordinary generating function has degree exactly $m$ over $\mathbb Q(x)$
+for every integer $m\ge2$ and derive the asymptotic, including Kotesovec's case.
+\end{abstract}
+
+\section{The recurrences}
+In OEIS A386844, Seiichi Manyama defines the sequence by a binomial sum.
+Richard J. Mathar begins both \textsc{Formula} lines 12 and 13 of revision~16
+with ``Conjecture D-finite with recurrence'' \cite{oeis}.
+Equations (1) and (2) below give the respective formulas.
+We use the earliest indices at which
+all terms are defined. One rational parameter gives both recurrences
+and generates the full function field of the family.
+The Open Math Agents proof \cite{oma3} establishes the lag-three
+recurrence by telescoping the binomial summand. Mathar subsequently records a terminating hypergeometric expression and
+invokes contiguous relations for the lag-two recurrence in revision~18
+(10 December 2026) \cite{oeis18}.
+
+\begin{theorem}\label{thm:main}
+For $n\ge 0$ let
+\[
+  a_n=\sum_{k=0}^n\binom{3n+2}{k}\binom{3n-k}{n-k}.
+\]
+Then for $n\ge 3$,
+\begin{align}
+ &3n(2n-1)a_n+(-353n^2+1009n-672)a_{n-1}\notag\\
+ &\qquad +(3938n^2-15029n+13872)a_{n-2}
+           -399(3n-4)(3n-5)a_{n-3}=0,\label{eq:r3}
+\end{align}
+and for $n\ge 2$,
+\begin{align}
+ &n(2n-1)(5n-8)a_n+(-145n^3+362n^2-264n+63)a_{n-1}\notag\\
+ &\qquad +3(3n-1)(5n-3)(3n-2)a_{n-2}=0.\label{eq:r2}
+\end{align}
+The ordinary series $A(x)=\sum_{n\ge 0}a_nx^n$ is D-finite over $\mathbb Q$:
+it satisfies a nonzero homogeneous linear differential equation with
+polynomial coefficients.
+\end{theorem}
+
+\clearpage
+\section{Proof of Theorem~\ref{thm:main}}
+\paragraph{Parametrization.}
+Put $f(t)=t(1-2t)^2$, and take $t=t(x)\in x\mathbb Q[[x]]$ to be its
+compositional inverse, which exists since the linear coefficient is $1$.
+We use formal residue change of variables (see Gessel \cite[\S4.1]{gessel}).
+For $g(t)=t+O(t^2)$ this rule says
+$\operatorname{res}_u B(u)=\operatorname{res}_t B(g(t))g'(t)$,
+where $\operatorname{res}$ takes the coefficient of exponent $-1$.
+Indeed, for $B(u)=u^j$ with $j\ne -1$ the substituted expression is a
+formal derivative divided by $j+1$ and has zero residue. For $j=-1$ it
+is $1/t$ plus a formal power series. These cases suffice for a Laurent
+series, since positive powers do not contribute.
+
+Expanding at $u=0$ gives
+$a_n=[u^n](1+u)^{3n+2}(1-u)^{-(2n+1)}$:
+the coefficient of $u^{n-k}$ in the second factor is $\binom{3n-k}{n-k}$.
+Substitute $u=t/(1-t)$ in the coefficient residue. The factors
+$1+u$, $1-u$, and $du/dt$ become $(1-t)^{-1}$, $(1-2t)/(1-t)$,
+and $(1-t)^{-2}$, respectively, so
+\[
+ a_n=[t^n]\frac{1}{(1-t)^2(1-2t)^{2n+1}}.
+\]
+This is also the coefficient obtained by substituting $x=f(t)$ in the
+residue for $[x^n]B(t(x))$, where $B(t)=1/((1-t)^2(1-6t))$:
+indeed $B(t)f'(t)/f(t)^{n+1}=t^{-n-1}(1-t)^{-2}(1-2t)^{-(2n+1)}$.
+Consequently,
+\begin{equation}\label{eq:parameter}
+ x=t(1-2t)^2,\qquad A(x)=\frac{1}{(1-t)^2(1-6t)}.
+\end{equation}
+
+\paragraph{Euler operators.}
+Set $\theta=x\,d/dx$. The coefficient of $x^n$ in $x^j P(\theta)A$
+is $P(n-j)a_{n-j}$ for $n\ge j$ and zero for $n<j$. Thus the
+coefficients of the left sides of \eqref{eq:r3} and \eqref{eq:r2}
+are encoded by $L_i=\sum_j x^j P_{ij}(\theta)$ with the following
+polynomials (the second subscript is $j$):
+\[
+\begin{array}{c@{\quad}l@{\qquad}l}
+ j & P_{3j}(z) & P_{2j}(z)\\ \midrule
+ 0 & 6z^2-3z & 10z^3-21z^2+8z\\
+ 1 & -353z^2+303z-16 & -145z^3-73z^2+25z+16\\
+ 2 & 3938z^2+723z-434 & 135z^3+594z^2+867z+420\\
+ 3 & -3591z^2-10773z-7980 & 0
+\end{array}
+\]
+We will show that
+\begin{equation}\label{eq:forcing}
+  L_3 A=8x+532x^2,\qquad L_2 A=-8x.
+\end{equation}
+These identities imply the recurrences throughout their stated domains,
+since the coefficients of the right sides vanish there.
+
+\clearpage
+\paragraph{Polynomial certificate.}
+Write $p=1-t$, $q=1-6t$ and $b=t(1-2t)$. By \eqref{eq:parameter},
+$\theta=(b/q)d/dt$. Define $N_0=1$ and
+\begin{equation}\label{eq:numerators}
+ N_{k+1}=b\bigl(pq N_k'+((k+2)q+6(2k+1)p)N_k\bigr).
+\end{equation}
+Differentiation gives $\theta^k A=N_k/(p^{k+2}q^{2k+1})$ by induction.
+For $d=2$ or $3$, define
+\[
+  C_{i,d}(t)=\sum_{j,k} [z^k]P_{ij}(z)\,f(t)^j
+                        p^{d-k}q^{2(d-k)}N_k(t),
+\]
+where the sum over $k$ is from $0$ to $d$.
+Using \eqref{eq:numerators} gives the polynomial products
+\begin{align*}
+  C_{3,2}(t)&=4f(t)(2+133 f(t))p^4q^5,\\
+  C_{2,3}(t)&=-8f(t)p^5q^7.
+\end{align*}
+For example, $N_1=b(2q+6p)$ and
+$N_2=b(pqN_1'+(3q+18p)N_1)$; these two polynomials and $N_0$ suffice
+for the first product. The second uses additionally
+$N_3=b(pqN_2'+(4q+30p)N_2)$. Both products can be checked by expansion
+in $t$; the accompanying checker compares every coefficient.
+Dividing by $p^{d+2}q^{2d+1}$, a unit, proves \eqref{eq:forcing}.
+
+Finally $(\theta-1)L_2$ annihilates $A$, since $(\theta-1)x=0$.
+Its coefficient of $(d/dx)^4$ is $x^4(10-145x+135x^2)\ne0$,
+and all its coefficients are polynomials. This proves D-finiteness.
+
+\begin{corollary}\label{cor:dependence}
+Let $(a_n)_{n\ge0}$ be a rational sequence with $(a_0,a_1,a_2)=(1,8,83)$.
+Then \eqref{eq:r3} holds for every $n\ge3$ if and only if
+\eqref{eq:r2} holds for every $n\ge2$.
+\end{corollary}
+\begin{proof}
+For any sequence let $R_3(n)$ and $R_2(n)$ be the left-hand sides of
+\eqref{eq:r3} and \eqref{eq:r2}. Comparing the four coefficients gives
+\[
+ (5n-8)R_3(n)=3R_2(n)-133R_2(n-1).
+\]
+For $n\ge3$, the factor $5n-8$ is nonzero, so the lag-two recurrence
+implies the lag-three recurrence. Conversely,
+$R_2(2)=12\cdot83-177\cdot8+420=0$, and $R_3(n)=0$ gives
+$3R_2(n)=133R_2(n-1)$. Induction proves the converse. In particular
+the result of \cite{oma3} suffices for both recurrences.
+\end{proof}
+
+\clearpage
+\section{The binomial-sum family}
+\begin{corollary}\label{cor:family}
+For integers $m\ge2$ and $n\ge0$, write $[u^n]$ for coefficient
+extraction in $u$, and put
+\[
+ a_{m,n}=\sum_{k=0}^n\binom{mn+2}{k}\binom{mn-k}{n-k}.
+\]
+This equals each of the following four expressions:
+\begin{align*}
+ &[u^n]\frac{(1+u)^{mn+2}}{(1-u)^{(m-1)n+1}},\qquad
+ [t^n]\frac{1}{(1-t)^2(1-2t)^{(m-1)n+1}},\\
+ &\sum_{k=0}^n 2^k(-1)^{n-k}(n-k+1)\binom{mn+2}{k},\\
+ &\sum_{k=0}^n 2^k(n-k+1)\binom{(m-1)n+k}{k}.
+\end{align*}
+With $t(0)=0$, the series $A_m(x)=\sum_{n\ge0}a_{m,n}x^n$ satisfies
+\begin{equation}\label{eq:family}
+ x=t(1-2t)^{m-1},\qquad A_m(x)=\frac{1}{(1-t)^2(1-2mt)}.
+\end{equation}
+In fact $\mathbb Q(x,A_m)=\mathbb Q(t)$, so $A_m$ has algebraic degree
+exactly $m$ and is D-finite. The cases $m=2,3,4$
+are OEIS A386843, A386844 and A386845, respectively \cite{siblings,oeis}.
+\end{corollary}
+\begin{proof}
+The coefficient expressions follow by the binomial expansion and residue
+change $u=t/(1-t)$ of Section~2. Expanding both factors in the second
+coefficient expression gives the last sum. For the signed sum, substitute
+$t=v/(1+2v)$ in the coefficient residue, giving
+$[v^n](1+2v)^{mn+2}/(1+v)^2$.
+The derivative of $f_m(t)=t(1-2t)^{m-1}$ is
+$(1-2t)^{m-2}(1-2mt)$. The residue substitution $x=f_m(t)$ then gives
+the second coefficient expression from the right side of \eqref{eq:family}.
+
+Put $g(t)=(1-t)^2(1-2mt)=1/A_m$. For any nonconstant polynomial $h$,
+$[\mathbb Q(t):\mathbb Q(h(t))]=\deg h$. Indeed $h(T)-Y$ is irreducible
+in $\mathbb Q[T,Y]$ by linearity and its unit leading coefficient in $Y$,
+hence in $\mathbb Q(Y)[T]$ by Gauss's lemma. Thus $\mathbb Q(t)$ has
+degree three over $\mathbb Q(g)$. If $f_m$ belonged to $\mathbb Q(g)$,
+it would be a polynomial in $g$, since coprime numerator and denominator
+remain coprime upon substitution by B\'ezout's identity. This would force
+$f_m'(1)=0$ because $g'(1)=0$, contrary to the derivative above.
+Primality of three now gives $\mathbb Q(g,f_m)=\mathbb Q(t)$, of degree
+$m$ over $\mathbb Q(f_m)$. Since $dt/dx=1/f_m'(t)$, all derivatives of
+$A_m$ lie in this field. The first $m+1$ terms of $A_m,A_m',\ldots$
+are linearly dependent over $\mathbb Q(x)$, proving D-finiteness.
+\end{proof}
+
+\paragraph{Relation to Jacobi polynomials.}
+The generating function in \eqref{eq:family} also follows from
+Srivastava's formula \cite{sri69}, restated in \cite[p.~6, (19)]{sri}.
+In the Jacobi convention
+\[
+ 2^nP_n^{(\alpha,\beta)}(0)=
+ \sum_{k=0}^n(-1)^{n-k}\binom{n+\alpha}{k}\binom{n+\beta}{n-k},
+\]
+the right side for $\alpha=2+(m-1)n$, $\beta=-1-mn$ is $a_{m,n}$
+by the negative binomial identity. In (19) take the fixed parameters
+$(2,-1,m-1)$, argument zero and variable $2x$. Its right side is
+$(1+\zeta)^3/((1-(m-1)\zeta)(1+\zeta/2)^2)$, where
+$\zeta=2x(1+\zeta)^m$. Substituting $\zeta=2t/(1-2t)$ gives
+\eqref{eq:family} on the branch through zero.
+
+\clearpage
+\subsection*{Growth and the terminating series}
+
+\begin{corollary}\label{cor:asymptotic}
+Fix an integer $m\ge2$ and put
+$a_{m,n}=\sum_{k=0}^n\binom{mn+2}{k}\binom{mn-k}{n-k}$ for integers $n\ge0$.
+As $n\to\infty$,
+\begin{equation}\label{eq:asymptotic}
+ a_{m,n}\sim \frac{4m^2}{(2m-1)^2}\sqrt{\frac{m}{2\pi(m-1)n}}
+ \left(\frac{2m^m}{(m-1)^{m-1}}\right)^n.
+\end{equation}
+For $m=3$ this is Kotesovec's formula in A386844 (7 August 2025).
+\end{corollary}
+\begin{proof}
+Change $k$ to $n-j$ in the last sum of Corollary~\ref{cor:family} and divide
+by $2^n\binom{mn}{n}$. The quotient is
+\[
+ \sum_{j=0}^n (j+1)2^{-j}\prod_{i=0}^{j-1}\frac{n-i}{mn-i}.
+\]
+Each product is at most $m^{-j}$ and tends to $m^{-j}$ for fixed $j$.
+The empty product is one. The summable bound $(j+1)(2m)^{-j}$
+permits passage to the limit, giving $(1-1/(2m))^{-2}$.
+Stirling's formula applied to $2^n\binom{mn}{n}$ yields \eqref{eq:asymptotic}.
+\end{proof}
+
+\begin{corollary}\label{cor:hypergeom}
+For integers $m\ge2$ and $n\ge0$ put
+$a_{m,n}=\sum_{k=0}^n\binom{mn+2}{k}\binom{mn-k}{n-k}$. For $n\ge1$,
+\[
+ \frac{a_{m,n}}{2^n\binom{mn}{n}}={}_2F_1(2,-n;-mn;1/2),
+\]
+where the sum runs from $j=0$ to $j=n$. For $n=0$ the normalized sum is one.
+\end{corollary}
+\begin{proof}
+The quotient in the preceding proof has $j$th term
+$(2)_j(-n)_j/(j!(-mn)_j2^j)$ for $0\le j\le n$, using the rising factorial
+$(z)_j=\prod_{i=0}^{j-1}(z+i)$. No denominator vanishes in this range.
+This is Mathar's expression for all three entries.
+\end{proof}
+
+\subsection*{Three related coefficients}
+\begin{corollary}
+Put $x=t(1-2t)$ with $t(0)=0$, and $s=1-4t=\sqrt{1-8x}$.
+For $r=0,1,2$ and $n\ge0$, define $D_r$ by
+$[x^n]D_r=[u^n](1-u)^{-r}(1-2u)^{-n-1}$.
+Then $D_r=1/((1-t)^rs)$, giving A059304, A178792 and A386843
+in order. The series $B=2D_1-D_2$ equals Kruchinin's generating
+function for A116881 \cite{related}. Its coefficients $b_n=[x^n]B$ satisfy Mathar's
+conjectured recurrence for $n\ge2$,
+\[
+ n(3n-4)b_n+(-21n^2+43n-10)b_{n-1}-4(3n-1)(2n-1)b_{n-2}=0.
+\]
+\end{corollary}
+\begin{proof}
+The substitution of Corollary~\ref{cor:family} gives $D_r$ directly.
+For $r=0,1$ expansion gives $2^n\binom{2n}n$ and
+$\sum_{k=0}^n2^k\binom{n+k}k$. Thus
+$B=(1-2t)D_2$, giving Manyama's coefficient
+$b_n=[u^n](1-u)^{-2}(1-2u)^{-n}$ by the same substitution.
+Putting $t=(1-s)/4$ gives $8(1+s)/(s(3+s)^2)$, equal by
+cross multiplication to the expression in \cite{related} after cancelling
+the common factor $x$. Here we use that series as the definition.
+Using $\theta=(s^2-1)(2s)^{-1}d/ds$ and $x=(1-s^2)/8$ gives
+\[
+ \big[\theta(3\theta-4)+x(-21\theta^2+\theta+12)
+ -4x^2(3\theta+5)(2\theta+3)\big]B=8x.
+\]
+This proves the recurrence and recovers the residual of \cite{iis}.
+See also the Lean proof for these generating-function coefficients
+in \cite{omaB}.
+\end{proof}
+
+\clearpage
+\section{Neighboring recurrences}
+The two recurrences for each of $m=2$ and $m=4$ in the \textsc{Formula}
+sections of \cite{siblings} follow from the same certificate calculation.
+The Open Math Agents proofs \cite{oma2,oma4} already establish both
+recurrences for each of these cases. We give a common calculation.
+Let $r_j(n)$ denote the coefficient of $a_{m,n-j}$ in the indicated
+OEIS recurrence, and put $P_j(z)=r_j(z+j)$. For $q=1-2mt$,
+$p=1-t$, $b=t(1-2t)$, and $f=f_m(t)$, define
+\[
+ N_0=1,\quad N_{k+1}=b\bigl(pqN_k'+((k+2)q+2m(2k+1)p)N_k\bigr).
+\]
+The proof of \eqref{eq:numerators} applies since $\theta=(b/q)d/dt$.
+If $d$ is the maximum degree of the $r_j$, expanding the indicated
+coefficients gives the identities
+\[
+ \sum_{j,k}[z^k]P_j(z) f^j p^{d-k}q^{2(d-k)}N_k
+ = H(f)p^{d+2}q^{2d+1},
+\]
+with the following $H(x)$ (the checker includes the four exact coefficient
+lists and compares every coefficient of these polynomial identities).
+\[
+\begin{array}{ccll}
+ m&\text{Lag}&d&H(x)\\\midrule
+ 2&3&1&24x\\
+ 2&2&2&0\\
+ 4&4&3&4080x+119760x^2+1778880x^3\\
+ 4&2&5&480x
+\end{array}
+\]
+Dividing by the unit $p^{d+2}q^{2d+1}$ yields
+$\sum_j x^jP_j(\theta) A_m=H(x)$. Since $\deg H$ is less than the lag
+(or $H=0$), all the stated recurrences hold from their natural lag indices.
+
+\paragraph{Formal and computational coverage.}
+\href{https://github.com/the-omega-institute/trureturing/blob/742ce086eb9c8e6e36cde0fcdf712f63260c045c/D5/S3/ArithSums/MatharA386844.lean\#L454}{\texttt{MatharA386844.result}}
+in Lean proves both recurrences on their stated domains and D-finiteness
+of the ordinary series for $m=3$. The independent Open Math Agents
+declarations \cite{oma2,oma3,oma4} cover the lag-three and lag-two
+recurrences for $m=2$, the lag-three recurrence for $m=3$, and the lag-four
+and lag-two recurrences for $m=4$, respectively. The written proof gives
+the common parametrization, dependence identity, hypergeometric expression
+and asymptotic. The checker verifies polynomial certificates and finite
+initial ranges through $n=100$ by direct summation.
+
+\clearpage
+\begin{thebibliography}{12}
+\raggedright
+\bibitem{oeis} The OEIS Foundation Inc., \emph{The On-Line Encyclopedia of
+Integer Sequences}, \href{https://oeis.org/A386844}{A386844}, revision~16
+(2 November 2026), \textsc{Name} and the two conjectured recurrence formulas
+attributed to R.~J. Mathar.
+\href{https://raw.githubusercontent.com/oeis/oeisdata/f151d82acb28766e6034a902ed9fd0632b16f986/seq/A386/A386844.seq}{Data at revision~16}.
+
+\bibitem{oeis18} R.~J. Mathar, hypergeometric expression and contiguous-relation
+argument in OEIS \href{https://oeis.org/A386844}{A386844}, revision~18
+(10 December 2026), \textsc{Formula}.
+
+\bibitem{siblings} S.~Manyama and contributors, OEIS
+\href{https://oeis.org/A386843}{A386843}, revision~14, and
+\href{https://oeis.org/A386845}{A386845}, revision~12 (10 December 2026),
+\textsc{Name} and \textsc{Formula}.
+
+\bibitem{oma3} Open Math Agents (vivanpoddar), \emph{A386844: a(n) = Sum\_\{k=0..n\} binomial(3*n+2,k) * binomial(3*n-k,n-k).} 28 November 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/56573b40c35e2e15020aedff748c8d6521efa3c9/proofs/oeis-a386844.lean\#L917}{\texttt{OMA.solution}}.
+
+\bibitem{oma2} Open Math Agents (ppleskov), \emph{A386843: a(n) = Sum\_\{k=0..n\} binomial(2*n+2,k) * binomial(2*n-k,n-k).} 28 November 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/bd4754f29212b8d9875a99a090c5695e382a14ff/proofs/oeis-a386843.lean\#L139}{\texttt{OMA.solution}}.
+
+\bibitem{oma4} Open Math Agents (vivanpoddar), \emph{A386845: a(n) = Sum\_\{k=0..n\} binomial(4*n+2,k) * binomial(4*n-k,n-k).} 28 November 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/0df310153bdbd0d63a5502ee770064ad83b25f48/proofs/oeis-a386845.lean\#L929}{\texttt{OMA.rec\_min\_a386845} and \texttt{OMA.solution}}.
+
+\bibitem{gessel} I.~M. Gessel, \emph{Lagrange inversion}, J. Combin. Theory
+Ser. A \textbf{144} (2016), 212--249.
+\href{https://doi.org/10.1016/j.jcta.2016.06.018}{doi:10.1016/j.jcta.2016.06.018};
+\href{https://arxiv.org/abs/1609.05988v1}{arXiv:1609.05988v1}.
+
+\bibitem{sri69} H.~M. Srivastava, \emph{Generating functions for Jacobi and
+Laguerre polynomials}, Proc. Amer. Math. Soc. \textbf{23} (1969), no.~3.
+\href{https://doi.org/10.1090/S0002-9939-1969-0249694-7}{doi:10.1090/S0002-9939-1969-0249694-7}.
+
+\bibitem{sri} H.~M. Srivastava, \emph{Some Families of Generating Functions
+Associated with Orthogonal Polynomials and Other Higher Transcendental
+Functions}, Mathematics \textbf{10} (2022), 3730, p.~6, (19).
+\href{https://doi.org/10.3390/math10203730}{doi:10.3390/math10203730}.
+
+\bibitem{related} OEIS \href{https://oeis.org/A059304}{A059304},
+\href{https://oeis.org/A178792}{A178792} and
+\href{https://oeis.org/A116881}{A116881}, \textsc{Formula}, especially
+V.~Kruchinin (23 November 2014), R.~J. Mathar (22 June 2016)
+and S.~Manyama (5 August 2025) in A116881.
+
+\bibitem{iis} \emph{220 more open OEIS recurrence conjectures decided exactly
+from explicit generating functions (171 true, 49 true except at small n)},
+Is it solved? journal,
+\href{https://isitsolved.com/journal/376c7d060532}{iis:2611.00219}
+(28 November 2026), row A116881.
+
+\bibitem{omaB} Open Math Agents (marcusbuffett), \emph{A116881: Row sums of triangle A116880 (generalized Catalan C(1,2)).}
+29 November 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/e86b70fe5faf561d01a799e76a1be8ad1124827b/proofs/oeis-a116881.lean\#L116}{\texttt{OMA.solution}}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

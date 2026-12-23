@@ -1,0 +1,226 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:mathar-a386844-twin-recurrences-dfinite:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "742ce086eb9c8e6e36cde0fcdf712f63260c045c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/742ce086eb9c8e6e36cde0fcdf712f63260c045c/D5/S3/ArithSums/MatharA386844.lean#L454"
+      },
+      "lineage": "collected:mathar-a386844-twin-recurrences-dfinite:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a386844-twin-recurrences-dfinite",
+      "scope": "in_scope",
+      "statement": "For $n\\ge 0$ let\n\\[\n  a_n=\\sum_{k=0}^n\\binom{3n+2}{k}\\binom{3n-k}{n-k}.\n\\]\nThen for $n\\ge 3$,\n\\begin{align}\n &3n(2n-1)a_n+(-353n^2+1009n-672)a_{n-1}\\notag\\\\\n &\\qquad +(3938n^2-15029n+13872)a_{n-2}\n           -399(3n-4)(3n-5)a_{n-3}=0,\n\\end{align}\nand for $n\\ge 2$,\n\\begin{align}\n &n(2n-1)(5n-8)a_n+(-145n^3+362n^2-264n+63)a_{n-1}\\notag\\\\\n &\\qquad +3(3n-1)(5n-3)(3n-2)a_{n-2}=0.\n\\end{align}\nThe ordinary series $A(x)=\\sum_{n\\ge 0}a_nx^n$ is D-finite over $\\mathbb Q$:\nit satisfies a nonzero homogeneous linear differential equation with\npolynomial coefficients.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence",
+      "toolchain": null,
+      "version": 2,
+      "work": "mathar-a386844-twin-recurrences-dfinite"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:mathar-a386844-twin-recurrences-dfinite:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "742ce086eb9c8e6e36cde0fcdf712f63260c045c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/742ce086eb9c8e6e36cde0fcdf712f63260c045c/D5/S3/ArithSums/MatharA386844.lean#L454"
+      },
+      "lineage": "collected:mathar-a386844-twin-recurrences-dfinite:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a386844-twin-recurrences-dfinite",
+      "scope": "in_scope",
+      "statement": "Let $(a_n)_{n\\ge0}$ be a rational sequence with $(a_0,a_1,a_2)=(1,8,83)$.\nThen \\eqref{eq:r3} holds for every $n\\ge3$ if and only if\n\\eqref{eq:r2} holds for every $n\\ge2$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence",
+      "toolchain": null,
+      "version": 2,
+      "work": "mathar-a386844-twin-recurrences-dfinite"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:mathar-a386844-twin-recurrences-dfinite:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "742ce086eb9c8e6e36cde0fcdf712f63260c045c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/742ce086eb9c8e6e36cde0fcdf712f63260c045c/D5/S3/ArithSums/MatharA386844.lean#L454"
+      },
+      "lineage": "collected:mathar-a386844-twin-recurrences-dfinite:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a386844-twin-recurrences-dfinite",
+      "scope": "in_scope",
+      "statement": "For integers $m\\ge2$ and $n\\ge0$, write $[u^n]$ for coefficient\nextraction in $u$, and put\n\\[\n a_{m,n}=\\sum_{k=0}^n\\binom{mn+2}{k}\\binom{mn-k}{n-k}.\n\\]\nThis equals each of the following four expressions:\n\\begin{align*}\n &[u^n]\\frac{(1+u)^{mn+2}}{(1-u)^{(m-1)n+1}},\\qquad\n [t^n]\\frac{1}{(1-t)^2(1-2t)^{(m-1)n+1}},\\\\\n &\\sum_{k=0}^n 2^k(-1)^{n-k}(n-k+1)\\binom{mn+2}{k},\\\\\n &\\sum_{k=0}^n 2^k(n-k+1)\\binom{(m-1)n+k}{k}.\n\\end{align*}\nWith $t(0)=0$, the series $A_m(x)=\\sum_{n\\ge0}a_{m,n}x^n$ satisfies\n\\begin{equation}\n x=t(1-2t)^{m-1},\\qquad A_m(x)=\\frac{1}{(1-t)^2(1-2mt)}.\n\\end{equation}\nIn fact $\\mathbb Q(x,A_m)=\\mathbb Q(t)$, so $A_m$ has algebraic degree\nexactly $m$ and is D-finite. The cases $m=2,3,4$\nare OEIS A386843, A386844 and A386845, respectively \\cite{siblings,oeis}.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence",
+      "toolchain": null,
+      "version": 2,
+      "work": "mathar-a386844-twin-recurrences-dfinite"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:mathar-a386844-twin-recurrences-dfinite:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "742ce086eb9c8e6e36cde0fcdf712f63260c045c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/742ce086eb9c8e6e36cde0fcdf712f63260c045c/D5/S3/ArithSums/MatharA386844.lean#L454"
+      },
+      "lineage": "collected:mathar-a386844-twin-recurrences-dfinite:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a386844-twin-recurrences-dfinite",
+      "scope": "in_scope",
+      "statement": "Fix an integer $m\\ge2$ and put\n$a_{m,n}=\\sum_{k=0}^n\\binom{mn+2}{k}\\binom{mn-k}{n-k}$ for integers $n\\ge0$.\nAs $n\\to\\infty$,\n\\begin{equation}\n a_{m,n}\\sim \\frac{4m^2}{(2m-1)^2}\\sqrt{\\frac{m}{2\\pi(m-1)n}}\n \\left(\\frac{2m^m}{(m-1)^{m-1}}\\right)^n.\n\\end{equation}\nFor $m=3$ this is Kotesovec's formula in A386844 (7 August 2025).",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence",
+      "toolchain": null,
+      "version": 2,
+      "work": "mathar-a386844-twin-recurrences-dfinite"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:mathar-a386844-twin-recurrences-dfinite:2:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "742ce086eb9c8e6e36cde0fcdf712f63260c045c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/742ce086eb9c8e6e36cde0fcdf712f63260c045c/D5/S3/ArithSums/MatharA386844.lean#L454"
+      },
+      "lineage": "collected:mathar-a386844-twin-recurrences-dfinite:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a386844-twin-recurrences-dfinite",
+      "scope": "in_scope",
+      "statement": "For integers $m\\ge2$ and $n\\ge0$ put\n$a_{m,n}=\\sum_{k=0}^n\\binom{mn+2}{k}\\binom{mn-k}{n-k}$. For $n\\ge1$,\n\\[\n \\frac{a_{m,n}}{2^n\\binom{mn}{n}}={}_2F_1(2,-n;-mn;1/2),\n\\]\nwhere the sum runs from $j=0$ to $j=n$. For $n=0$ the normalized sum is one.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence",
+      "toolchain": null,
+      "version": 2,
+      "work": "mathar-a386844-twin-recurrences-dfinite"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s6",
+      "contributor": null,
+      "identity": "collected:mathar-a386844-twin-recurrences-dfinite:2:s6",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "742ce086eb9c8e6e36cde0fcdf712f63260c045c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/742ce086eb9c8e6e36cde0fcdf712f63260c045c/D5/S3/ArithSums/MatharA386844.lean#L454"
+      },
+      "lineage": "collected:mathar-a386844-twin-recurrences-dfinite:s6",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a386844-twin-recurrences-dfinite",
+      "scope": "in_scope",
+      "statement": "Put $x=t(1-2t)$ with $t(0)=0$, and $s=1-4t=\\sqrt{1-8x}$.\nFor $r=0,1,2$ and $n\\ge0$, define $D_r$ by\n$[x^n]D_r=[u^n](1-u)^{-r}(1-2u)^{-n-1}$.\nThen $D_r=1/((1-t)^rs)$, giving A059304, A178792 and A386843\nin order. The series $B=2D_1-D_2$ equals Kruchinin's generating\nfunction for A116881 \\cite{related}. Its coefficients $b_n=[x^n]B$ satisfy Mathar's\nconjectured recurrence for $n\\ge2$,\n\\[\n n(3n-4)b_n+(-21n^2+43n-10)b_{n-1}-4(3n-1)(2n-1)b_{n-2}=0.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Algebraic degrees and an alternative to the Open Math Agents proof of Mathar's binomial-sum recurrence",
+      "toolchain": null,
+      "version": 2,
+      "work": "mathar-a386844-twin-recurrences-dfinite"
+    }
+  ]
+}
